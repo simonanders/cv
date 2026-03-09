@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Anderson | Alternance Banque Privée</title>
+    <meta name="description" content="Simon Anderson — Candidat en alternance Banque Privée, Master 1 Gestion de Patrimoine & Banque, IAE Lyon 3. Septembre 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root{--primary-bg:#0b132b;--secondary-bg:#1c2541;--accent-gold:#d4af37;--accent-hover:#f5cc47;--text-light:#f8f9fc;--text-muted:#a0aec0;--glass-bg:rgba(28,37,65,.6);--glass-border:rgba(212,175,55,.2)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Montserrat',sans-serif;background:var(--primary-bg);color:var(--text-light);line-height:1.6;overflow-x:hidden;display:flex}
+        h1,h2,h3,h4,h5{font-family:'Cormorant Garamond',serif;font-weight:600}
+        a{text-decoration:none;color:inherit}
+        .ambient-glow{position:fixed;top:-20vh;left:-10vw;width:70vw;height:70vw;background:radial-gradient(circle,rgba(212,175,55,.04) 0%,rgba(11,19,43,0) 70%);border-radius:50%;z-index:-1;pointer-events:none}
+        .ambient-glow-2{position:fixed;bottom:-20vh;right:-10vw;width:60vw;height:60vw;background:radial-gradient(circle,rgba(28,37,65,.6) 0%,rgba(11,19,43,0) 70%);border-radius:50%;z-index:-1;pointer-events:none}
+
+        /* Sidebar */
+        .sidebar{width:300px;height:100vh;position:fixed;top:0;left:0;background:var(--glass-bg);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-right:1px solid var(--glass-border);padding:2.5rem 1.8rem;display:flex;flex-direction:column;z-index:1000;transition:transform .4s cubic-bezier(.175,.885,.32,1.275);overflow-y:auto}
+        .profile-section{text-align:center;margin-bottom:2.5rem}
+        .profile-img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-gold);padding:4px;margin-bottom:1rem;box-shadow:0 0 25px rgba(212,175,55,.15);transition:transform .3s}
+        .profile-img:hover{transform:scale(1.05)}
+        .profile-name{font-size:1.7rem;color:var(--text-light);margin-bottom:.2rem;letter-spacing:.5px}
+        .profile-title{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-gold);font-weight:500}
+        .nav-links{list-style:none;display:flex;flex-direction:column;gap:.6rem;flex-grow:1}
+        .nav-item{display:flex;align-items:center;padding:.7rem 1rem;border-radius:8px;color:var(--text-muted);font-weight:500;font-size:.9rem;transition:all .3s;cursor:pointer}
+        .nav-item i{width:22px;font-size:1rem;margin-right:.8rem;text-align:center}
+        .nav-item:hover,.nav-item.active{background:rgba(212,175,55,.1);color:var(--accent-gold);transform:translateX(5px)}
+
+        /* Lang Switch */
+        .lang-switch{margin-top:auto;text-align:center;padding-top:1.5rem;border-top:1px solid var(--glass-border);display:flex;justify-content:center;gap:.5rem}
+        .lang-btn{padding:.5rem 1.2rem;border-radius:20px;border:1px solid var(--glass-border);background:transparent;color:var(--text-muted);font-family:'Montserrat',sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s}
+        .lang-btn.active{background:var(--accent-gold);color:var(--primary-bg);border-color:var(--accent-gold)}
+        .lang-btn:hover:not(.active){color:var(--text-light);border-color:var(--text-light)}
+
+        /* Mobile */
+        .mobile-toggle{display:none;position:fixed;top:20px;right:20px;z-index:1001;background:var(--glass-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);color:var(--accent-gold);width:50px;height:50px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.2);transition:all .3s}
+        .mobile-toggle:hover{background:rgba(212,175,55,.1)}
+
+        /* Main */
+        main{margin-left:300px;padding:0;width:calc(100% - 300px);min-height:100vh}
+        section{padding:5rem 8%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid rgba(255,255,255,.02)}
+        .section-header{margin-bottom:3rem}
+        .section-subtitle{font-family:'Montserrat',sans-serif;color:var(--text-muted);font-size:.85rem;text-transform:uppercase;letter-spacing:3px;margin-bottom:.5rem;display:block}
+        .section-title{font-size:2.8rem;color:var(--accent-gold);display:inline-block}
+
+        /* Hero */
+        .badge{display:inline-block;padding:.5rem 1rem;border:1px solid var(--accent-gold);color:var(--accent-gold);border-radius:30px;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2rem;background:rgba(212,175,55,.05);animation:pulse 2s ease-in-out infinite}
+        @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.3)}50%{box-shadow:0 0 0 10px rgba(212,175,55,0)}}
+        .hero-title{font-size:4.2rem;line-height:1.1;margin-bottom:1.5rem;color:var(--text-light)}
+        .hero-title span{color:var(--accent-gold);font-style:italic}
+        .hero-desc{font-size:1.1rem;color:var(--text-muted);max-width:800px;margin-bottom:3rem;line-height:1.8;font-weight:300}
+        .hero-desc strong{color:var(--text-light);font-weight:500}
+        .btn-group{display:flex;gap:1.5rem;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;justify-content:center;padding:1rem 2.5rem;border-radius:30px;font-weight:500;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;cursor:pointer}
+        .btn-primary{background:var(--accent-gold);color:var(--primary-bg);border:1px solid var(--accent-gold);box-shadow:0 10px 20px -10px rgba(212,175,55,.4)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 25px -10px rgba(212,175,55,.6);background:var(--accent-hover)}
+        .btn-outline{background:transparent;color:var(--text-light);border:1px solid var(--text-muted)}
+        .btn-outline:hover{border-color:var(--text-light);background:rgba(255,255,255,.05);transform:translateY(-3px)}
+
+        /* Cards */
+        .glass-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:2.2rem;transition:all .4s;position:relative;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+        .glass-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent-gold);opacity:0;transition:opacity .4s}
+        .glass-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.2);border-color:rgba(212,175,55,.4)}
+        .glass-card:hover::before{opacity:1}
+        .card-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:1.2rem}
+        .brand-logo{width:75px;height:75px;object-fit:contain;background:#fff;border-radius:12px;padding:8px;box-shadow:0 5px 15px rgba(0,0,0,.1);flex-shrink:0}
+        .card-title-group h3{font-size:1.4rem;color:var(--text-light);margin-bottom:.2rem;line-height:1.2}
+        .card-title-group .place{color:var(--accent-gold);font-family:'Montserrat',sans-serif;font-weight:500;font-size:.9rem;margin-bottom:.3rem}
+        .card-title-group .date{color:var(--text-muted);font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:400}
+        .card-desc{color:var(--text-muted);font-size:.9rem;line-height:1.7}
+        .card-desc strong{color:var(--text-light)}
+        .timeline-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
+        .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
+        .skill-list{list-style:none;margin-top:.8rem}
+        .skill-list li{position:relative;padding-left:1.8rem;margin-bottom:.7rem;color:var(--text-light);font-weight:300;font-size:.9rem}
+        .skill-list li i{position:absolute;left:0;top:4px;color:var(--accent-gold);font-size:.85rem}
+
+        /* Highlights / Tags */
+        .highlights{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+        .tag{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:20px;font-size:.75rem;font-weight:500;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.15);color:var(--accent-gold)}
+        .tag i{font-size:.7rem}
+
+        /* Emoji icon placeholder for cards with no logo */
+        .emoji-logo{width:75px;height:75px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;flex-shrink:0}
+
+        /* Contact */
+        .contact-box{text-align:center;max-width:650px;margin:0 auto}
+        .contact-box h2{font-size:3.2rem;margin-bottom:1.2rem}
+        .contact-box>p{color:var(--text-muted);font-size:1.05rem;margin-bottom:2rem}
+        .contact-info{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-bottom:2.5rem}
+        .contact-info a{color:var(--text-light);font-size:1rem;transition:color .3s;display:flex;align-items:center;gap:.6rem}
+        .contact-info a i{color:var(--accent-gold);width:20px;text-align:center}
+        .contact-info a:hover{color:var(--accent-gold)}
+        .social-links{display:flex;justify-content:center;gap:1.5rem;margin-top:2rem}
+        .social-icon{width:50px;height:50px;border-radius:50%;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--text-muted);transition:all .3s}
+        .social-icon:hover{background:var(--accent-gold);color:var(--primary-bg);border-color:var(--accent-gold);transform:translateY(-5px)}
+
+        /* Responsive */
+        @media(max-width:1024px){.hero-title{font-size:3.2rem}section{padding:4rem 5%}.section-title{font-size:2.3rem}}
+        @media(max-width:768px){
+            body{flex-direction:column}
+            .sidebar{transform:translateX(-100%);width:280px}
+            .sidebar.active{transform:translateX(0);box-shadow:20px 0 50px rgba(0,0,0,.5)}
+            .mobile-toggle{display:flex;align-items:center;justify-content:center}
+            main{margin-left:0;width:100%}
+            .hero-title{font-size:2.5rem}
+            .btn-group{flex-direction:column}
+            .card-header{flex-direction:column;gap:1rem}
+            .brand-logo,.emoji-logo{width:55px;height:55px;font-size:1.8rem}
+            .contact-box h2{font-size:2.2rem}
+            section{min-height:auto;padding:3rem 5%}
+        }
+    </style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<div class="ambient-glow-2"></div>
+
+<button class="mobile-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <div class="profile-section">
+        <img src="images/photo.png" alt="Simon Anderson" class="profile-img">
+        <h2 class="profile-name">Simon Anderson</h2>
+        <div class="profile-title" data-fr="Candidat Banque Privée" data-en="Private Banking Candidate">Candidat Banque Privée</div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#presentation" class="nav-item active"><i class="fas fa-user-tie"></i> <span data-fr="Présentation" data-en="About Me">Présentation</span></a></li>
+        <li><a href="#etudes" class="nav-item"><i class="fas fa-graduation-cap"></i> <span data-fr="Études" data-en="Education">Études</span></a></li>
+        <li><a href="#experiences" class="nav-item"><i class="fas fa-briefcase"></i> <span data-fr="Expériences" data-en="Experience">Expériences</span></a></li>
+        <li><a href="#competences" class="nav-item"><i class="fas fa-chart-line"></i> <span data-fr="Compétences" data-en="Skills">Compétences</span></a></li>
+        <li><a href="#projets" class="nav-item"><i class="fas fa-heart"></i> <span data-fr="Engagements" data-en="Commitments">Engagements</span></a></li>
+        <li><a href="#contact" class="nav-item"><i class="fas fa-envelope"></i> <span data-fr="Contact" data-en="Contact">Contact</span></a></li>
+    </ul>
+    <div class="lang-switch">
+        <button class="lang-btn active" id="btnFR" onclick="switchLang('fr')">🇫🇷 FR</button>
+        <button class="lang-btn" id="btnEN" onclick="switchLang('en')">🇬🇧 ENG</button>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+    <!-- ═══════ PRÉSENTATION ═══════ -->
+    <section id="presentation">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <span class="badge" data-fr="🔍 Recherche Alternance — Septembre 2026" data-en="🔍 Seeking Apprenticeship — September 2026">🔍 Recherche Alternance — Septembre 2026</span>
+            <h1 class="hero-title" data-fr="Votre futur<br><span>collaborateur.</span>" data-en="Your next<br><span>team member.</span>">Votre futur<br><span>collaborateur.</span></h1>
+            <p class="hero-desc" data-fr="Je suis <strong>Simon Anderson</strong>, de double nationalité 🇬🇧 britannique et 🇫🇷 française. J'intègre en <strong>septembre 2026</strong> le Master Gestion de Patrimoine et Banque à l'<strong>IAE Université Lyon 3</strong>. C'est dans ce cadre que je recherche activement une <strong>alternance en banque privée</strong> avec un rythme de <strong>3 semaines en entreprise / 1 semaine à l'école</strong>. Rigoureux, bilingue et passionné par la gestion de patrimoine, je suis prêt à m'investir pleinement pour accompagner vos clients et vos équipes." data-en="I am <strong>Simon Anderson</strong>, a British 🇬🇧 and French 🇫🇷 dual national. I will be joining the <strong>Master in Wealth Management & Banking</strong> at <strong>IAE Lyon 3 University</strong> in <strong>September 2026</strong>. I am actively seeking a <strong>private banking apprenticeship</strong> with a pace of <strong>3 weeks in-company / 1 week at school</strong>. Rigorous, bilingual and passionate about wealth management, I am ready to fully commit to supporting your clients and teams.">Je suis <strong>Simon Anderson</strong>, de double nationalité 🇬🇧 britannique et 🇫🇷 française. J'intègre en <strong>septembre 2026</strong> le Master Gestion de Patrimoine et Banque à l'<strong>IAE Université Lyon 3</strong>. C'est dans ce cadre que je recherche activement une <strong>alternance en banque privée</strong> avec un rythme de <strong>3 semaines en entreprise / 1 semaine à l'école</strong>. Rigoureux, bilingue et passionné par la gestion de patrimoine, je suis prêt à m'investir pleinement pour accompagner vos clients et vos équipes.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary" data-fr="📞 Me Recruter" data-en="📞 Hire Me">📞 Me Recruter</a>
+                <a href="#experiences" class="btn btn-outline" data-fr="📋 Découvrir mon parcours" data-en="📋 Explore My Background">📋 Découvrir mon parcours</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ ÉTUDES ═══════ -->
+    <section id="etudes">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle" data-fr="🎓 Cursus Académique" data-en="🎓 Academic Background">🎓 Cursus Académique</span>
+            <h2 class="section-title" data-fr="Formation" data-en="Education">Formation</h2>
+        </div>
+        <div class="timeline-grid">
+
+            <!-- Master IAE -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-header">
+                    <img src="images/iae-lyon.png" alt="IAE Lyon 3" class="brand-logo">
+                    <div class="card-title-group">
+                        <h3 data-fr="📘 Master Gestion de Patrimoine et Banque" data-en="📘 Master in Wealth Management & Banking">📘 Master Gestion de Patrimoine et Banque</h3>
+                        <div class="place" data-fr="IAE Université Lyon 3 — Jean Moulin" data-en="IAE University Lyon 3 — Jean Moulin">IAE Université Lyon 3 — Jean Moulin</div>
+                        <div class="date" data-fr="📅 2026 — 2028 | Alternance" data-en="📅 2026 — 2028 | Apprenticeship">📅 2026 — 2028 | Alternance</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Rythme soutenu : <strong>3 semaines en entreprise / 1 semaine à l'école</strong> — une présence forte et continue pour le suivi des dossiers clients. Programme couvrant l'ingénierie patrimoniale, l'analyse des marchés financiers, les produits d'assurance-vie, d'épargne et de prévoyance, ainsi que les techniques de découverte patrimoniale, le cadre juridique et fiscal, et la conformité bancaire." data-en="Intensive rhythm: <strong>3 weeks in-company / 1 week at school</strong> — strong and continuous presence for client file follow-up. Programme covering wealth engineering, financial market analysis, life insurance, savings & pension products, wealth discovery techniques, legal & tax framework, and banking compliance.">Rythme soutenu : <strong>3 semaines en entreprise / 1 semaine à l'école</strong> — une présence forte et continue pour le suivi des dossiers clients. Programme couvrant l'ingénierie patrimoniale, l'analyse des marchés financiers, les produits d'assurance-vie, d'épargne et de prévoyance, ainsi que les techniques de découverte patrimoniale, le cadre juridique et fiscal, et la conformité bancaire.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-landmark"></i> Ingénierie Patrimoniale</span>
+                    <span class="tag"><i class="fas fa-chart-area"></i> Marchés Financiers</span>
+                    <span class="tag"><i class="fas fa-shield-alt"></i> Assurance-vie</span>
+                    <span class="tag"><i class="fas fa-balance-scale"></i> Cadre Juridique & Fiscal</span>
+                    <span class="tag"><i class="fas fa-check-circle"></i> Conformité Bancaire</span>
+                </div>
+            </div>
+
+            <!-- Licence IAE -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-header">
+                    <img src="images/iae-lyon.png" alt="IAE Lyon 3" class="brand-logo">
+                    <div class="card-title-group">
+                        <h3 data-fr="📗 Licence Gestion & Management — Spé. Audit & Finance" data-en="📗 Bachelor's in Management — Audit & Finance Major">📗 Licence Gestion & Management — Spé. Audit & Finance</h3>
+                        <div class="place" data-fr="IAE Université Lyon 3 — Jean Moulin" data-en="IAE University Lyon 3 — Jean Moulin">IAE Université Lyon 3 — Jean Moulin</div>
+                        <div class="date" data-fr="📅 2025 — 2026" data-en="📅 2025 — 2026">📅 2025 — 2026</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Maîtrise de l'<strong>analyse financière</strong> (ratios, indicateurs), des décisions d'investissement, des plans de financement et des budgets de trésorerie. Étude du fonctionnement global du monde bancaire et du <strong>droit des sociétés</strong> (SA, SAS, SARL, Holdings)." data-en="Mastery of <strong>financial analysis</strong> (ratios, indicators), investment decisions, financing plans and cash-flow budgets. Study of the global banking system and <strong>corporate law</strong> (SA, SAS, SARL, Holding structures).">Maîtrise de l'<strong>analyse financière</strong> (ratios, indicateurs), des décisions d'investissement, des plans de financement et des budgets de trésorerie. Étude du fonctionnement global du monde bancaire et du <strong>droit des sociétés</strong> (SA, SAS, SARL, Holdings).</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-calculator"></i> Analyse Financière</span>
+                    <span class="tag"><i class="fas fa-gavel"></i> Droit des Sociétés</span>
+                    <span class="tag"><i class="fas fa-piggy-bank"></i> Budgets de Trésorerie</span>
+                    <span class="tag"><i class="fas fa-university"></i> Monde Bancaire</span>
+                </div>
+            </div>
+
+            <!-- BTS -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-header">
+                    <div class="emoji-logo">🏫</div>
+                    <div class="card-title-group">
+                        <h3 data-fr="📙 BTS Comptabilité & Gestion" data-en="📙 BTS Accounting & Management">📙 BTS Comptabilité & Gestion</h3>
+                        <div class="place" data-fr="Sainte-Marie Lyon" data-en="Sainte-Marie Lyon">Sainte-Marie Lyon</div>
+                        <div class="date" data-fr="📅 2023 — 2025" data-en="📅 2023 — 2025">📅 2023 — 2025</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Apprentissage des techniques de <strong>comptabilité générale</strong>, gestion budgétaire, traitement des opérations fiscales et sociales, droit des contrats et analyse des <strong>Soldes Intermédiaires de Gestion (SIG)</strong>. Des fondations solides directement applicables en environnement bancaire." data-en="Learning <strong>general accounting</strong> techniques, budget management, tax & social operations processing, contract law and <strong>Intermediate Management Balances (SIG)</strong> analysis. Solid foundations directly applicable in a banking environment.">Apprentissage des techniques de <strong>comptabilité générale</strong>, gestion budgétaire, traitement des opérations fiscales et sociales, droit des contrats et analyse des <strong>Soldes Intermédiaires de Gestion (SIG)</strong>. Des fondations solides directement applicables en environnement bancaire.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-book"></i> Comptabilité Générale</span>
+                    <span class="tag"><i class="fas fa-file-invoice-dollar"></i> Fiscalité</span>
+                    <span class="tag"><i class="fas fa-handshake"></i> Droit des Contrats</span>
+                    <span class="tag"><i class="fas fa-chart-bar"></i> SIG</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════ EXPÉRIENCES PRO ═══════ -->
+    <section id="experiences">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle" data-fr="💼 Parcours Professionnel" data-en="💼 Professional Track Record">💼 Parcours Professionnel</span>
+            <h2 class="section-title" data-fr="Ce que j'apporte" data-en="What I Bring">Ce que j'apporte</h2>
+        </div>
+        <div class="timeline-grid">
+
+            <!-- Crédit Agricole -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-header">
+                    <img src="images/ca-banque-privee.png" alt="Crédit Agricole Banque Privée" class="brand-logo">
+                    <div class="card-title-group">
+                        <h3 data-fr="🏦 Stagiaire — Banque Privée" data-en="🏦 Intern — Private Banking">🏦 Stagiaire — Banque Privée</h3>
+                        <div class="place" data-fr="Crédit Agricole Banque Privée • Lyon" data-en="Crédit Agricole Private Banking • Lyon">Crédit Agricole Banque Privée • Lyon</div>
+                        <div class="date" data-fr="📅 Mai — Juillet 2026 | Stage (2 mois)" data-en="📅 May — July 2026 | Internship (2 months)">📅 Mai — Juillet 2026 | Stage (2 mois)</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Accompagnement de banquiers privés dans la préparation de rendez-vous pour des portefeuilles <strong>supérieurs à 500 000 €</strong>. Élaboration de <strong>synthèses patrimoniales</strong> et souscription de produits financiers. Relais administratif pour le suivi de <strong>120 groupes familiaux</strong>. Mise à jour réglementaire de plus de <strong>40 dossiers KYC</strong> via des vérifications de due diligence." data-en="Supporting private bankers in preparing meetings for portfolios <strong>exceeding €500,000</strong>. Preparing <strong>wealth summaries</strong> and subscribing financial products. Administrative relay for monitoring <strong>120 family groups</strong>. Regulatory update of over <strong>40 KYC files</strong> through due diligence checks.">Accompagnement de banquiers privés dans la préparation de rendez-vous pour des portefeuilles <strong>supérieurs à 500 000 €</strong>. Élaboration de <strong>synthèses patrimoniales</strong> et souscription de produits financiers. Relais administratif pour le suivi de <strong>120 groupes familiaux</strong>. Mise à jour réglementaire de plus de <strong>40 dossiers KYC</strong> via des vérifications de due diligence.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-coins"></i> Portefeuilles &gt; 500K€</span>
+                    <span class="tag"><i class="fas fa-users"></i> 120 Groupes Familiaux</span>
+                    <span class="tag"><i class="fas fa-file-contract"></i> 40+ Dossiers KYC</span>
+                </div>
+            </div>
+
+            <!-- Bocuse -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-header">
+                    <img src="images/bocuse.png" alt="Brasseries Paul Bocuse" class="brand-logo">
+                    <div class="card-title-group">
+                        <h3 data-fr="🍽️ Serveur — Environnement Haut de Gamme" data-en="🍽️ Waiter — High-End Environment">🍽️ Serveur — Environnement Haut de Gamme</h3>
+                        <div class="place" data-fr="Restaurants & Brasseries Paul Bocuse • Lyon" data-en="Paul Bocuse Restaurants & Brasseries • Lyon">Restaurants & Brasseries Paul Bocuse • Lyon</div>
+                        <div class="date" data-fr="📅 Depuis Mai 2024 | Fond Rose, L'OUEST, L'EST" data-en="📅 Since May 2024 | Fond Rose, L'OUEST, L'EST">📅 Depuis Mai 2024 | Fond Rose, L'OUEST, L'EST</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Gestion de jusqu'à <strong>300 couverts par service</strong> les week-ends et vacances. Cette expérience en environnement gastronomique prestigieux m'a forgé une <strong>grande rigueur</strong>, une aisance relationnelle sous pression et une capacité à satisfaire une clientèle particulièrement exigeante — des qualités essentielles en banque privée." data-en="Managing up to <strong>300 covers per service</strong> on weekends and holidays. This prestigious gastronomic environment built my <strong>strong rigour</strong>, interpersonal skills under pressure and ability to satisfy a particularly demanding clientele — essential qualities in private banking.">Gestion de jusqu'à <strong>300 couverts par service</strong> les week-ends et vacances. Cette expérience en environnement gastronomique prestigieux m'a forgé une <strong>grande rigueur</strong>, une aisance relationnelle sous pression et une capacité à satisfaire une clientèle particulièrement exigeante — des qualités essentielles en banque privée.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-utensils"></i> 300 Couverts/Service</span>
+                    <span class="tag"><i class="fas fa-star"></i> Clientèle Premium</span>
+                    <span class="tag"><i class="fas fa-bolt"></i> Résistance au Stress</span>
+                </div>
+            </div>
+
+            <!-- Cellance -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-header">
+                    <img src="images/cellance.png" alt="Cellance" class="brand-logo">
+                    <div class="card-title-group">
+                        <h3 data-fr="📊 Consultant en Stratégies" data-en="📊 Strategy Consultant">📊 Consultant en Stratégies</h3>
+                        <div class="place" data-fr="Cellance • Paris & Lyon" data-en="Cellance • Paris & Lyon">Cellance • Paris & Lyon</div>
+                        <div class="date" data-fr="📅 Été 2024" data-en="📅 Summer 2024">📅 Été 2024</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Optimisation de bases de données de <strong>plus de 10 000 clients</strong>. Prospection B2B intensive avec un volume de <strong>50 appels par jour</strong>. Utilisation d'Excel pour des reportings budgétaires opérationnels. Une expérience qui a affiné mon sens commercial et ma ténacité." data-en="Optimising databases of <strong>over 10,000 clients</strong>. Intensive B2B prospecting with a volume of <strong>50 calls per day</strong>. Using Excel for operational budget reporting. An experience that sharpened my commercial acumen and tenacity.">Optimisation de bases de données de <strong>plus de 10 000 clients</strong>. Prospection B2B intensive avec un volume de <strong>50 appels par jour</strong>. Utilisation d'Excel pour des reportings budgétaires opérationnels. Une expérience qui a affiné mon sens commercial et ma ténacité.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-database"></i> 10 000+ Clients</span>
+                    <span class="tag"><i class="fas fa-phone"></i> 50 Appels/Jour</span>
+                    <span class="tag"><i class="fas fa-table"></i> Reporting Excel</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════ COMPÉTENCES ═══════ -->
+    <section id="competences">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle" data-fr="⚡ Mes Atouts" data-en="⚡ My Assets">⚡ Mes Atouts</span>
+            <h2 class="section-title" data-fr="Pourquoi moi ?" data-en="Why Me?">Pourquoi moi ?</h2>
+        </div>
+        <div class="skills-grid">
+
+            <!-- Finance -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <h3 style="color:var(--accent-gold);margin-bottom:1.2rem;font-size:1.4rem" data-fr="📈 Expertise Finance" data-en="📈 Finance Expertise">📈 Expertise Finance</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-award"></i> <span data-fr="Certification Bloomberg Finance Fundamentals" data-en="Bloomberg Finance Fundamentals Certification">Certification Bloomberg Finance Fundamentals</span></li>
+                    <li><i class="fas fa-search-dollar"></i> <span data-fr="Analyses comparatives PEA, assurance-vie, compte-titres" data-en="Comparative analysis: PEA, life insurance, securities acct.">Analyses comparatives PEA, assurance-vie, compte-titres</span></li>
+                    <li><i class="fas fa-comments-dollar"></i> <span data-fr="Vulgarisation de concepts financiers complexes" data-en="Simplification of complex financial concepts">Vulgarisation de concepts financiers complexes</span></li>
+                    <li><i class="fas fa-shield-alt"></i> <span data-fr="Conformité Réglementaire (KYC / Due Diligence)" data-en="Regulatory Compliance (KYC / Due Diligence)">Conformité Réglementaire (KYC / Due Diligence)</span></li>
+                </ul>
+            </div>
+
+            <!-- Informatique -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                <h3 style="color:var(--accent-gold);margin-bottom:1.2rem;font-size:1.4rem" data-fr="💻 Outils & Informatique" data-en="💻 Tools & IT">💻 Outils & Informatique</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-file-excel"></i> <span data-fr="Excel Avancé : TCD, Macros VBA, Modélisation" data-en="Advanced Excel: Pivot Tables, VBA Macros, Modelling">Excel Avancé : TCD, Macros VBA, Modélisation</span></li>
+                    <li><i class="fas fa-database"></i> <span data-fr="Access & SQL" data-en="Access & SQL">Access & SQL</span></li>
+                    <li><i class="fas fa-calculator"></i> <span data-fr="Logiciels comptables : EBP, CEGID" data-en="Accounting software: EBP, CEGID">Logiciels comptables : EBP, CEGID</span></li>
+                </ul>
+            </div>
+
+            <!-- Langues -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+                <h3 style="color:var(--accent-gold);margin-bottom:1.2rem;font-size:1.4rem" data-fr="🌍 Langues" data-en="🌍 Languages">🌍 Langues</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-flag"></i> <span data-fr="🇬🇧 Anglais Bilingue (Double nationalité)" data-en="🇬🇧 Bilingual English (Dual Nationality)">🇬🇧 Anglais Bilingue (Double nationalité)</span></li>
+                    <li><i class="fas fa-certificate"></i> <span data-fr="TOEIC : 940 / 990 — Niveau C1" data-en="TOEIC: 940 / 990 — C1 Level">TOEIC : 940 / 990 — Niveau C1</span></li>
+                    <li><i class="fas fa-flag"></i> <span data-fr="🇩🇪 Allemand — Niveau Intermédiaire" data-en="🇩🇪 German — Intermediate Level">🇩🇪 Allemand — Niveau Intermédiaire</span></li>
+                </ul>
+            </div>
+
+            <!-- Qualités -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="400">
+                <h3 style="color:var(--accent-gold);margin-bottom:1.2rem;font-size:1.4rem" data-fr="🤝 Qualités Personnelles" data-en="🤝 Soft Skills">🤝 Qualités Personnelles</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-handshake"></i> <span data-fr="Excellente fibre relationnelle" data-en="Excellent interpersonal skills">Excellente fibre relationnelle</span></li>
+                    <li><i class="fas fa-brain"></i> <span data-fr="Rigueur et esprit d'analyse" data-en="Rigour and analytical mind">Rigueur et esprit d'analyse</span></li>
+                    <li><i class="fas fa-bolt"></i> <span data-fr="Résistance au stress — clientèle exigeante" data-en="Stress resilience — demanding clientele">Résistance au stress — clientèle exigeante</span></li>
+                    <li><i class="fas fa-bullseye"></i> <span data-fr="Ténacité commerciale" data-en="Commercial tenacity">Ténacité commerciale</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════ ENGAGEMENTS ═══════ -->
+    <section id="projets">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle" data-fr="❤️ Investissement Personnel" data-en="❤️ Personal Involvement">❤️ Investissement Personnel</span>
+            <h2 class="section-title" data-fr="Engagements" data-en="Commitments">Engagements</h2>
+        </div>
+        <div class="timeline-grid">
+
+            <!-- Place des Investisseurs -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-header">
+                    <div class="emoji-logo">📊</div>
+                    <div class="card-title-group">
+                        <h3 data-fr="📊 Place des Investisseurs" data-en="📊 Place des Investisseurs">📊 Place des Investisseurs</h3>
+                        <div class="place" data-fr="Membre Actif" data-en="Active Member">Membre Actif</div>
+                        <div class="date" data-fr="📅 Depuis 2022" data-en="📅 Since 2022">📅 Depuis 2022</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Participation aux <strong>Assemblées Générales</strong> de grands groupes du CAC 40 (<strong>LVMH, Air Liquide</strong>…) et aux conférences de l'<strong>AMF</strong>. Cet engagement nourrit ma culture économique et me permet de rester en veille permanente sur les marchés et les stratégies d'entreprise." data-en="Attending the <strong>General Assemblies</strong> of major CAC 40 companies (<strong>LVMH, Air Liquide</strong>…) and <strong>AMF</strong> conferences. This commitment enriches my economic culture and keeps me permanently alert to market trends and corporate strategies.">Participation aux <strong>Assemblées Générales</strong> de grands groupes du CAC 40 (<strong>LVMH, Air Liquide</strong>…) et aux conférences de l'<strong>AMF</strong>. Cet engagement nourrit ma culture économique et me permet de rester en veille permanente sur les marchés et les stratégies d'entreprise.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-chart-line"></i> AG du CAC 40</span>
+                    <span class="tag"><i class="fas fa-microphone"></i> Conférences AMF</span>
+                </div>
+            </div>
+
+            <!-- Restos du Cœur -->
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-header">
+                    <div class="emoji-logo">🤲</div>
+                    <div class="card-title-group">
+                        <h3 data-fr="🤲 Les Restos du Cœur" data-en="🤲 Les Restos du Cœur (Food Charity)">🤲 Les Restos du Cœur</h3>
+                        <div class="place" data-fr="Bénévole" data-en="Volunteer">Bénévole</div>
+                        <div class="date" data-fr="📅 2023 — 2024" data-en="📅 2023 — 2024">📅 2023 — 2024</div>
+                    </div>
+                </div>
+                <p class="card-desc" data-fr="Organisation de <strong>collectes alimentaires</strong> et sensibilisation des donateurs. Un engagement solidaire qui reflète mes valeurs humaines et mon sens du service." data-en="Organising <strong>food collections</strong> and raising donor awareness. A solidarity commitment reflecting my human values and sense of service.">Organisation de <strong>collectes alimentaires</strong> et sensibilisation des donateurs. Un engagement solidaire qui reflète mes valeurs humaines et mon sens du service.</p>
+                <div class="highlights">
+                    <span class="tag"><i class="fas fa-heart"></i> Solidarité</span>
+                    <span class="tag"><i class="fas fa-hand-holding-heart"></i> Bénévolat</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════ CONTACT ═══════ -->
+    <section id="contact">
+        <div class="contact-box" data-aos="zoom-in">
+            <h2 data-fr="Échangeons ? 🤝" data-en="Let's Talk? 🤝">Échangeons ? 🤝</h2>
+            <p data-fr="Je suis disponible pour une <strong>alternance en banque privée</strong> à partir de <strong>septembre 2026</strong> dans le cadre de mon Master à l'IAE Lyon 3. N'hésitez pas à me contacter !" data-en="I am available for a <strong>private banking apprenticeship</strong> starting <strong>September 2026</strong> as part of my Master's at IAE Lyon 3. Feel free to reach out!">Je suis disponible pour une <strong>alternance en banque privée</strong> à partir de <strong>septembre 2026</strong> dans le cadre de mon Master à l'IAE Lyon 3. N'hésitez pas à me contacter !</p>
+
+            <div class="contact-info">
+                <a href="tel:+33785050121"><i class="fas fa-phone"></i> 07 85 05 01 21</a>
+                <a href="mailto:anderson.simon69@icloud.com"><i class="fas fa-envelope"></i> anderson.simon69@icloud.com</a>
+            </div>
+
+            <a href="mailto:anderson.simon69@icloud.com" class="btn btn-primary" data-fr="✉️ Envoyer un Email" data-en="✉️ Send an Email">✉️ Envoyer un Email</a>
+
+            <div class="social-links">
+                <a href="https://linkedin.com/in/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="tel:+33785050121" class="social-icon" aria-label="Téléphone"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 50 });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const navItems = document.querySelectorAll('.nav-item');
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+        const i = menuToggle.querySelector('i');
+        i.classList.toggle('fa-bars');
+        i.classList.toggle('fa-times');
+    });
+    navItems.forEach(item => item.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove('active');
+            const i = menuToggle.querySelector('i');
+            i.classList.add('fa-bars');
+            i.classList.remove('fa-times');
+        }
+    }));
+
+    // Scroll active link
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        document.querySelectorAll('section').forEach(s => {
+            if (pageYOffset >= s.offsetTop - s.clientHeight / 3) cur = s.id;
+        });
+        navItems.forEach(n => {
+            n.classList.remove('active');
+            if (n.getAttribute('href') && n.getAttribute('href').includes(cur)) n.classList.add('active');
+        });
+    });
+
+    // ====== LANGUAGE SWITCH ======
+    function switchLang(lang) {
+        document.getElementById('btnFR').classList.toggle('active', lang === 'fr');
+        document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+        document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+        document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+            el.innerHTML = el.getAttribute('data-' + lang);
+        });
+    }
+</script>
+</body>
+</html>
